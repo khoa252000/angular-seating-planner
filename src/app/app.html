@@ -1,0 +1,28 @@
+<header>
+  <div>
+    <h1>Seating planner</h1>
+    <p>
+      {{ store.guests() }} guests, {{ store.seats() }} seats, {{ store.tables().length }} tables
+    </p>
+  </div>
+  <div class="toolbar">
+    <button type="button" [disabled]="!store.canUndo()" (click)="store.undo()">Undo</button>
+    <button type="button" [disabled]="!store.canRedo()" (click)="store.redo()">Redo</button>
+    <button type="button" class="primary" (click)="store.add()">Add table</button>
+  </div>
+</header>
+<main>
+  <app-seating-map />
+  <aside>
+    @if (store.selected(); as table) {
+      <app-table-form [table]="table" />
+    } @else {
+      <p>Select a table to edit it. Drag it, or focus it and use the arrow keys, to move it.</p>
+    }
+    @if (store.saveFailed()) {
+      <p role="alert">
+        This browser did not save the plan. Changes will be lost when you close the page.
+      </p>
+    }
+  </aside>
+</main>

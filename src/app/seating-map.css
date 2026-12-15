@@ -1,0 +1,54 @@
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  user-select: none;
+}
+.floor {
+  fill: var(--surface);
+}
+.table {
+  cursor: grab;
+  outline: none;
+  touch-action: none;
+}
+.table:active {
+  cursor: grabbing;
+}
+.top {
+  fill: var(--table);
+  stroke: var(--table-edge);
+  stroke-width: 1.5;
+}
+.full .top {
+  fill: var(--full);
+}
+.selected .top {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+.table:focus-visible .top {
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-dasharray: 5 3;
+}
+.chair {
+  fill: var(--surface);
+  stroke: var(--muted);
+}
+.chair.taken {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+text {
+  fill: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  text-anchor: middle;
+  pointer-events: none;
+}
+.count {
+  font-weight: 400;
+}

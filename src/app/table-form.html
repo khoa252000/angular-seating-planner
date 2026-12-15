@@ -1,0 +1,45 @@
+<form [formGroup]="form" (ngSubmit)="apply()">
+  <h2>{{ table().name }}</h2>
+  <label>
+    Name
+    <input
+      formControlName="name"
+      [attr.maxlength]="maxName"
+      [attr.aria-invalid]="form.controls.name.invalid"
+    />
+  </label>
+  <label>
+    Seats
+    <input
+      type="number"
+      formControlName="seats"
+      min="1"
+      [attr.max]="maxSeats"
+      [attr.aria-invalid]="form.controls.seats.invalid"
+    />
+  </label>
+  <label>
+    Guests
+    <input
+      type="number"
+      formControlName="guests"
+      min="0"
+      [attr.aria-invalid]="form.controls.guests.invalid || form.hasError('guestsFit')"
+    />
+  </label>
+  <p class="error" role="alert">
+    @if (form.controls.name.invalid) {
+      Enter a name.
+    } @else if (form.controls.seats.invalid) {
+      Seats must be a whole number from 1 to {{ maxSeats }}.
+    } @else if (form.controls.guests.invalid) {
+      Guests must be 0 or more.
+    } @else if (form.hasError('guestsFit')) {
+      There are more guests than seats.
+    }
+  </p>
+  <div class="actions">
+    <button type="submit" class="primary" [disabled]="form.pristine">Apply</button>
+    <button type="button" (click)="store.remove(table().id)">Remove table</button>
+  </div>
+</form>

@@ -1,0 +1,43 @@
+<svg
+  #svg
+  role="group"
+  aria-label="Seating map"
+  [attr.viewBox]="'0 0 ' + room.width + ' ' + room.height"
+  (pointermove)="moveDrag($event)"
+  (pointerup)="endDrag($event)"
+  (pointercancel)="endDrag($event)"
+>
+  <rect
+    class="floor"
+    [attr.width]="room.width"
+    [attr.height]="room.height"
+    (click)="store.select(null)"
+  />
+  @for (table of tables(); track table.id) {
+    <g
+      class="table"
+      role="button"
+      tabindex="0"
+      [class.selected]="store.selected()?.id === table.id"
+      [class.full]="table.guests === table.seats"
+      [attr.aria-pressed]="store.selected()?.id === table.id"
+      [attr.aria-label]="table.name + ', ' + table.guests + ' of ' + table.seats + ' seats taken'"
+      [attr.transform]="'translate(' + table.x + ' ' + table.y + ')'"
+      (pointerdown)="startDrag($event, table)"
+      (keydown)="onKey($event, table)"
+    >
+      @for (chair of table.chairs; track $index) {
+        <circle
+          class="chair"
+          r="6"
+          [class.taken]="$index < table.guests"
+          [attr.cx]="chair.x"
+          [attr.cy]="chair.y"
+        />
+      }
+      <circle class="top" [attr.r]="radius(table.seats)" />
+      <text y="-2">{{ table.name }}</text>
+      <text class="count" y="14">{{ table.guests }}/{{ table.seats }}</text>
+    </g>
+  }
+</svg>
